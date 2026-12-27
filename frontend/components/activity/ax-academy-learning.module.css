@@ -1,0 +1,26 @@
+.learning { margin-top: 24px; }
+.infographic { padding: 28px; border: 1px solid var(--border); border-radius: var(--radius-2xl); background: color-mix(in srgb, var(--foreground) 5%, transparent); }
+.eyebrow { color: var(--primary); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+.infographic h3 { margin-top: 10px; color: var(--foreground); font-size: clamp(21px, 3vw, 27px); font-weight: 700; line-height: 1.45; }
+.infographic figcaption > p { margin-top: 12px; color: var(--muted-foreground); font-size: 12px; line-height: 1.8; }
+.stages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 0; margin: 24px 0 0; list-style: none; }
+.stages li { min-width: 0; padding: 18px; border-top: 3px solid var(--primary); background: var(--background); border-radius: 0 0 6px 6px; }
+.stageTop { display: flex; justify-content: space-between; align-items: center; color: var(--primary); }
+.stageTop span { font-size: 12px; font-weight: 700; }
+.stages h4 { margin-top: 14px; font-size: 15px; font-weight: 700; color: var(--foreground); }
+.stages p { margin-top: 7px; font-size: 12px; line-height: 1.7; color: var(--muted-foreground); }
+.stages small { display: block; margin-top: 12px; font-size: 11px; line-height: 1.7; color: var(--primary); }
+.foundation { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--border); color: var(--muted-foreground); text-align: center; font-size: 12px; line-height: 1.8; }
+.topics { margin-top: 30px; }
+.topic { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 24px 0; border-bottom: 1px solid var(--border); }
+.number { padding-top: 2px; font-size: 12px; font-weight: 700; color: var(--primary); }
+.topic h3, .stack h3 { color: var(--foreground); font-size: 16px; font-weight: 700; line-height: 1.6; }
+.topic p { margin-top: 10px; color: var(--muted-foreground); font-size: 14px; line-height: 1.95; overflow-wrap: anywhere; }
+.stack { margin-top: 28px; padding: 20px; border-left: 3px solid var(--primary); background: color-mix(in srgb, var(--foreground) 5%, transparent); }
+.stack p { margin-top: 12px; color: var(--muted-foreground); font-size: 12px; line-height: 2; overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .infographic { padding: 20px; }
+  .stages { grid-template-columns: 1fr; gap: 12px; }
+  .stages li { padding: 16px; }
+  .topic { grid-template-columns: 24px minmax(0, 1fr); gap: 8px; }
+}

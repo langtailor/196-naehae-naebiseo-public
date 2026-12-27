@@ -1,0 +1,251 @@
+.board, .notice {
+  color: #302a27;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.notice {
+  width: 224px;
+  margin: 10px 10px 16px;
+}
+
+.notice .bubble::after {
+  inset: -6px 20px auto auto;
+  transform: rotate(180deg);
+}
+
+.videos {
+  margin-left: auto;
+  margin-top: 30px;
+}
+
+.videos .bubble::after {
+  left: 20px;
+  right: auto;
+  transform: scaleY(-1);
+}
+
+.videos ol {
+  margin-top: 5px;
+  padding-left: 21px;
+  list-style: decimal-leading-zero;
+  line-height: 1.5;
+}
+
+.videos li::marker {
+  color: #956036;
+  font-size: 11px;
+}
+
+.board {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 10px 0;
+}
+
+@media (min-width: 1000px) {
+  .notice {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+  }
+
+  .videos {
+    left: auto;
+    right: 0;
+    bottom: 0;
+  }
+
+  .board {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    pointer-events: none;
+  }
+}
+
+.chat { margin-top: 14px; }
+.ticker { width: 224px; }
+.clock {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #182d30;
+  border: 2px solid #101d21;
+  box-shadow: inset 0 -3px #334d50, 0 3px #938876;
+  color: #dcf8eb;
+  padding: 5px 10px;
+  border-radius: 5px;
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock time {
+  color: #77ffcf;
+  font: bold 17px/1.25 ui-monospace, monospace;
+  letter-spacing: .4px;
+}
+
+.bubble {
+  --rim: #42352e;
+  position: relative;
+  background: #fff9e9;
+  padding: 6px 9px 8px;
+  margin: 4px;
+  box-shadow: 0 -3px #fff9e9, 0 3px #eedebe, -3px 0 #fff9e9, 3px 0 #fff9e9,
+    0 0 0 3px var(--rim), 0 -5px var(--rim), 0 5px var(--rim),
+    -5px 0 var(--rim), 5px 0 var(--rim), 0 8px #47312333;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 22px;
+  width: 12px;
+  height: 4px;
+  background: #fff9e9;
+  box-shadow: -2px 2px var(--rim), 2px 2px var(--rim), -4px 4px #fff9e9,
+    -6px 5px var(--rim), -2px 6px var(--rim), -8px 8px var(--rim);
+}
+
+.chat .bubble::after { left: auto; right: 20px; transform: scaleX(-1); }
+.bubble strong { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.bubble i { width: 6px; height: 6px; background: #17b887; box-shadow: 0 2px #097352; }
+.chat .bubble { width: 224px; }
+.chat p { word-break: keep-all; text-wrap: balance; line-height: 1.6; }
+.heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.heading span { color: #725b45; font-size: 11px; }
+.quote {
+  display: grid;
+  grid-template-columns: 1fr 1fr .86fr;
+  text-align: right;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+.quote dt { text-align: left; }
+.rise { color: #b62926; }
+.fall { color: #1558b5; }
+
+@media (max-width: 999px) {
+  .board { max-width: 640px; margin: auto; }
+  .ticker { width: 48%; }
+}
+@media (max-width: 550px) {
+  .board { flex-direction: column-reverse; gap: 18px; }
+  .ticker, .chat { width: 100%; }
+  .chat { margin: 0; }
+  .chat .bubble { width: auto; }
+}
+
+.motion { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.signal { animation: blink 2s steps(2) infinite; }
+
+@keyframes blink { 0%, 70% { opacity: 0; } 80%, 100% { opacity: 1; } }
+/* 글자색 띠가 왼쪽에서 오른쪽으로 한 번 지나간 뒤 원래 글자색으로 남는다. */
+.titleSweep {
+  background: linear-gradient(90deg, var(--foreground) 40%, #1fa98a 45%, #f0a020 50%, #e5533d 55%, var(--foreground) 60%) 0 0 / 500% 100% no-repeat;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: title-sweep 2.2s ease-in-out 0.4s both;
+}
+.titleSweep > span { -webkit-text-fill-color: currentcolor; }
+@keyframes title-sweep { from { background-position: 75% 0; } to { background-position: 25% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .signal { animation: none; }
+  .titleSweep { animation: none; background: none; -webkit-text-fill-color: currentcolor; }
+}
+
+/* The upper-right corner narrows as the map scales down. */
+@media (min-width: 1000px) and (max-width: 1120px) {
+  .board { padding-top: 6px; }
+  .board + div { padding-block: 68px 80px; }
+}
+
+.shortcuts.bubble {
+  position: fixed;
+  position-anchor: --office-map;
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  top: clamp(9rem, anchor(center, 50%), 100dvh - 9rem);
+  transform: translate(-50%, -50%);
+  margin: 0;
+  border: 0;
+  width: min(380px, 92vw);
+  max-height: 92dvh;
+  overflow: auto;
+  padding: 12px;
+  color: #302a27;
+}
+.shortcuts:popover-open {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.shortcuts.bubble::after { content: none; }
+.shortcuts h3, .shortcuts a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 5px;
+}
+
+.shortcuts h3 {
+  padding-block: 3px 7px;
+  margin-bottom: 4px;
+  border-bottom: 1px dashed #d5c5a4;
+  font-weight: 750;
+}
+
+.shortcuts a { min-height: 40px; }
+.shortcuts img { width: 20px; height: 20px; object-fit: contain; flex: none; }
+.shortcuts a:hover, .shortcuts a:focus-visible {
+  background: #d9f5e9;
+  color: #0b594c;
+}
+.shortcuts a:focus-visible { outline: 2px solid #14715e; }
+
+/* 팝오버를 연 버튼을 따라가되 좁은 화면에서는 양쪽 여백을 남긴다. */
+.shortcuts.aboveTrigger {
+  position-anchor: auto;
+  width: min(328px, 92vw);
+  left: clamp(min(164px, 46vw) + 8px, anchor(center, 50%), 100vw - min(164px, 46vw) - 8px);
+  top: clamp(180px, anchor(top, 60%), 100dvh);
+  transform: translate(-50%, calc(-100% - 10px));
+}
+
+/* 긴 검색 목록은 지도 스크롤 위치와 관계없이 화면 안에 둔다. */
+.shortcuts.bubble[id="development-search"] {
+  top: 50%;
+  width: min(440px, 92vw);
+}
+
+.shortcuts.bubble.job {
+  top: 50%;
+  width: min(416px, 92vw);
+  max-height: min(90dvh, 100dvh - 32px);
+  overscroll-behavior: contain;
+  color-scheme: light;
+  gap: 12px 8px;
+}
+.job p a {
+  display: inline;
+  padding: 0;
+  color: #126852;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.job section { min-width: 0; }
+.job section a { overflow-wrap: anywhere; }
+.job section svg { flex: none; }
+.job > a:hover, .job > a:focus-visible, .job > button:hover {
+  color: white;
+  background: #26282a;
+}

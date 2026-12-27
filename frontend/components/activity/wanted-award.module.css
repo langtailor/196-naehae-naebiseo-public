@@ -1,0 +1,26 @@
+.result { display:flex; align-items:center; gap:18px; margin-top:24px; padding:20px 24px; border:1px solid #f87171; border-radius:var(--radius-2xl); color:#f87171; line-height:1.7; }
+.resultFocus { margin-top:4px; font-size:clamp(20px,3vw,32px); }
+.hero { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:28px; align-items:start; margin-top:28px; }
+.leaderboard { margin-top:24px; overflow:hidden; border:1px solid #e3e7ed; border-radius:var(--radius-2xl); background:white; color:#0f2030; }
+.wanted { padding:14px 20px; font-size:25px; font-weight:750; color:#080808; letter-spacing:-.06em; }
+.banner { padding:22px 20px; text-align:center; background:#dbeeff; color:#173c5b; font-size:clamp(18px,2.4vw,28px); font-weight:650; line-height:1.5; }
+.boardContent { padding:22px 16px 16px; }
+.boardHeading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:0 4px 26px; }
+.boardHeading h3 { font-size:22px; font-weight:750; }
+.boardHeading p { color:#e62343; font-size:21px; font-weight:650; }
+.columnHeading { padding:12px; border:1px solid #eee; border-radius:12px 12px 0 0; background:#f7f7f8; font-size:12px; }
+.projectList { margin:0; padding:0; list-style:none; }
+.projectList li { display:flex; align-items:center; gap:16px; padding:17px 12px; border-bottom:1px solid #e6e9ed; }
+.projectList .firstPlace { position:relative; margin:5px 0; border:2px solid #ff284d; }
+.rank { display:grid; place-items:center; flex-shrink:0; width:48px; height:42px; border-radius:7px; background:#eef3fa; color:#385878; font-size:15px; font-weight:750; }
+.firstPlace .rank { background:#112735; color:#fff; }
+.projectList h4 { margin:0; font-size:15px; line-height:1.7; font-weight:500; overflow-wrap:anywhere; }
+.projectList h4 a:hover { text-decoration:underline; }
+.projectList li p { margin-top:3px; font-size:12px; line-height:1.8; color:#758195; }
+@media(max-width:767px) {
+  .hero { grid-template-columns:minmax(0,1fr); }
+  .result { gap:12px; padding:16px; }
+  .boardContent { padding:18px 10px 10px; }
+  .projectList li { gap:10px; padding:12px 8px; }
+  .rank { width:30px; height:32px; font-size:12px; }
+}

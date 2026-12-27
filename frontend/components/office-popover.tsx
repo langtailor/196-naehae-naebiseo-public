@@ -1,0 +1,84 @@
+import Image from "next/image";
+import { X } from "lucide-react";
+import type { ReactNode } from "react";
+import { aiToolGroups } from "@/lib/ai-tools";
+import type { ToolGroup } from "@/lib/lounge-roles";
+import type { dbaMenu } from "@/lib/dba-tools";
+import { devTools, infraTools } from "@/lib/dev-tools";
+import { socialLinks } from "@/lib/social-links";
+import styles from "./office-life.module.css";
+
+export function OfficePopover({ id, title, children, aboveTrigger = false, className = "" }: { id: string; title: string; children: ReactNode; aboveTrigger?: boolean; className?: string }) {
+  return (
+    <div id={id} role="dialog" popover="auto" aria-label={title} className={`${styles.bubble} ${styles.shortcuts} ${aboveTrigger ? styles.aboveTrigger : ""} ${className}`}>
+      <div className="col-span-2 flex items-center justify-between pl-1">
+        <h2 className="text-base font-bold">{title}</h2>
+        <button type="button" popoverTarget={id} popoverTargetAction="hide" aria-label="닫기" className="cursor-pointer rounded p-2 hover:bg-black/10">
+          <X size={18} />
+        </button>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+export function SocialShortcuts() {
+  return (
+    <OfficePopover id="office-social" title="SNS 바로가기" aboveTrigger>
+      <nav aria-label="SNS 바로가기" className="col-span-2 grid grid-cols-2 gap-1 border-t border-dashed border-[#d5c5a4] pt-2">
+        {socialLinks.map(([name, href, Icon]) => (
+          <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="rounded">
+            {typeof Icon === "string" ? (
+              <Image src={`/footer/${Icon}`} width={20} height={20} alt="" unoptimized />
+            ) : (
+              <Icon size={20} aria-hidden />
+            )}
+            {name}
+          </a>
+        ))}
+      </nav>
+    </OfficePopover>
+  );
+}
+
+export const toolMenus = {
+  ai: {
+    id: "office-ai", name: "AI 도구",
+    groups: aiToolGroups,
+  },
+  devops: {
+    id: "office-devops", name: "데브옵스",
+    groups: [["개발 도구", devTools], ["인프라", infraTools]],
+  },
+} as const;
+
+export function ToolPopover({ menu }: { menu: (typeof toolMenus)[keyof typeof toolMenus] | typeof dbaMenu }) {
+  const { id, name, groups } = menu;
+  return (
+    <OfficePopover id={id} title={name + " 바로가기"}>
+      <ToolGroups groups={groups} />
+    </OfficePopover>
+  );
+}
+
+export function ToolGroups({ groups }: { groups: readonly ToolGroup[] }) {
+  return (
+    <>
+      {groups.map(([title, links]) => (
+        <section key={title}>
+          <h3><i aria-hidden />{title}</h3>
+          {links.map(([label, href, Icon, color]) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+              {typeof Icon === "string" ? (
+                <Image src={`/footer/${Icon}`} width={20} height={20} unoptimized alt="" />
+              ) : (
+                <Icon size={20} color={color} aria-hidden className="shrink-0" />
+              )}
+              {label}
+            </a>
+          ))}
+        </section>
+      ))}
+    </>
+  );
+}
